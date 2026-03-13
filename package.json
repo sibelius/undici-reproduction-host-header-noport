@@ -1,0 +1,22 @@
+{
+  "name": "reproduction-host-header-noport",
+  "version": "1.0.0",
+  "description": "Reproduction for undici issue #4034 — fetch Host header always includes port",
+  "type": "module",
+  "scripts": {
+    "start": "node run-all.mjs",
+    "01": "node server.mjs & sleep 1 && node 01-node-fetch.mjs; kill %1",
+    "02": "node server.mjs & sleep 1 && node 02-undici-fetch.mjs; kill %1",
+    "03": "node server.mjs & sleep 1 && node 03-undici-client-request.mjs; kill %1",
+    "04": "node server.mjs & sleep 1 && node 04-undici-fetch-dispatcher-intercept.mjs; kill %1",
+    "05": "node server.mjs & sleep 1 && node 05-native-fetch.mjs; kill %1",
+    "06": "node server.mjs & sleep 1 && node 06-node-https.mjs; kill %1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "node-fetch": "^3.3.2",
+    "undici": "^7.24.0"
+  }
+}
